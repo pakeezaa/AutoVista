@@ -5,6 +5,8 @@ import Home from './pages/Home.jsx';
 import Inventory from './pages/Inventory.jsx';
 import Account from './pages/Account.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
+import { SavedProvider } from './context/SavedContext.jsx';
+import Saved from './pages/Saved.jsx';
 
 const Showroom = lazy(() => import('./pages/Showroom.jsx'));
 const Admin = lazy(() => import('./pages/Admin.jsx'));
@@ -19,6 +21,7 @@ function ScrollTop() {
 export default function App() {
   return (
     <AuthProvider>
+      <SavedProvider>
       <ScrollTop />
       <Navbar />
       <main>
@@ -27,6 +30,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/inventory" element={<Inventory />} />
             <Route path="/car/:id" element={<Showroom />} />
+            <Route path="/saved" element={<Saved />} />
             <Route path="/login" element={<Account mode="login" />} />
             <Route path="/register" element={<Account mode="register" />} />
             <Route path="/admin" element={<Admin />} />
@@ -44,6 +48,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      </SavedProvider>
     </AuthProvider>
   );
 }

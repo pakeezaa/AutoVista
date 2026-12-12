@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import { Car } from '../models/Car.js';
+import { SavedCar } from '../models/index.js';
 import { Dealer, dealerSnapshot } from '../models/Dealer.js';
 import { requireAdmin, optionalAuth } from '../middleware/auth.js';
 
@@ -92,6 +93,7 @@ router.put('/:id', requireAdmin, async (req, res, next) => {
 router.delete('/:id', requireAdmin, async (req, res, next) => {
   try {
     await Car.findByIdAndDelete(req.params.id);
+    await SavedCar.deleteMany({ car: req.params.id });
     res.json({ ok: true });
   } catch (e) {
     next(e);

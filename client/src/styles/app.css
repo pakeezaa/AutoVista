@@ -695,7 +695,7 @@ textarea {
 
 .badge.status {
   left: auto;
-  right: 12px;
+  right: 60px;
   text-transform: capitalize;
   color: var(--warn);
 }
@@ -2308,4 +2308,313 @@ label.span-2 {
 .table-wrap td.actions>* {
   margin-left: 6px;
   vertical-align: middle;
+}
+
+/* ───────── Saved cars ───────── */
+.save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.save-btn:hover {
+  color: #d9366b;
+  border-color: #f3b4c8;
+  transform: scale(1.04);
+}
+
+.save-btn.on {
+  color: #d9366b;
+  border-color: #f3b4c8;
+  background: #fff1f5;
+}
+
+.save-btn.on-card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  width: 44px;
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+
+.nav-saved {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-dot {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--ok);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 56px 24px;
+  margin-top: 24px;
+  color: var(--primary);
+}
+
+.saved-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.saved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  flex-wrap: wrap;
+}
+
+.saved-row.has-drop {
+  border-color: #a6e3c0;
+  background: linear-gradient(90deg, var(--ok-50), var(--surface) 60%);
+}
+
+.saved-main {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 220px;
+  color: inherit;
+}
+
+.saved-main h3 {
+  margin: 0;
+}
+
+.saved-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.drop-badge {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ok);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* ───────── EMI calculator ───────── */
+.emi {
+  padding: 28px;
+  margin-top: 24px;
+  display: grid;
+  gap: 22px;
+  scroll-margin-top: 100px;
+}
+
+.emi-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.emi-head h3 {
+  margin: 0;
+}
+
+.emi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.emi-controls {
+  display: grid;
+  gap: 26px;
+  align-content: start;
+}
+
+.emi-field {
+  display: grid;
+  gap: 10px;
+}
+
+.emi-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  color: var(--ink-2);
+}
+
+.emi-row b {
+  color: var(--ink);
+}
+
+.emi input[type='range'] {
+  width: 100%;
+  accent-color: var(--primary);
+  height: 28px;
+}
+
+.emi-years {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.emi-years button {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emi-years button.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.emi-result {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.emi-monthly {
+  font-family: 'Playfair Display', serif;
+  font-variant-numeric: lining-nums;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.emi-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: #f3b9a0;
+  overflow: hidden;
+}
+
+.emi-bar span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px 0 0 999px;
+  transition: width 0.25s;
+}
+
+.emi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.emi-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.dot-a {
+  background: var(--primary);
+}
+
+.dot-b {
+  background: #f3b9a0;
+}
+
+.emi-sum {
+  margin: 4px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.emi-sum div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.emi-sum dt {
+  color: var(--muted);
+}
+
+.emi-sum dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+
+.emi-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.emi-note svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+@media (max-width: 760px) {
+  .emi-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .emi,
+  .saved-row {
+    padding: 20px;
+  }
 }

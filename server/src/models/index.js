@@ -49,6 +49,18 @@ const userSchema = new Schema({
   role: { type: String, enum: ['admin', 'customer'], default: 'customer' },
 });
 
+// A customer's saved (hearted) car. priceWhenSaved lets us show "price dropped by PKR X".
+const savedSchema = new Schema(
+  {
+    user: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    car: { type: Schema.Types.ObjectId, ref: 'Car', required: true },
+    priceWhenSaved: { type: Number, required: true },
+  },
+  { timestamps: true },
+);
+savedSchema.index({ user: 1, car: 1 }, { unique: true });
+
+export const SavedCar = mongoose.model('SavedCar', savedSchema);
 export const Lead = mongoose.model('Lead', leadSchema);
 export const ChatLog = mongoose.model('ChatLog', chatLogSchema);
 export const User = mongoose.model('User', userSchema);

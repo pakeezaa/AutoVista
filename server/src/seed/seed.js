@@ -15,6 +15,9 @@ const INFO = {
   'Blue Area Prestige Cars': { ownerName: 'Hamza Sheikh', address: 'Blue Area, Islamabad', email: 'prestige@bluearea.example', licenseNo: 'NTN-7890123-7' },
 };
 
+// Demo: these dealers only accept full payment, so their cars show no calculator.
+const NO_INSTALLMENTS = new Set(['Faisalabad Car Hub', 'Mall Road Autos']);
+
 export async function seedCars({ reset = false } = {}) {
   if (reset) {
     await Car.deleteMany({});
@@ -40,7 +43,7 @@ export async function seedCars({ reset = false } = {}) {
       cache.set(key, d);
     }
     const d = cache.get(key);
-    cars.push({ ...c, dealerRef: d._id, dealer: dealerSnapshot(d) });
+    cars.push({ ...c, installmentsAllowed: !NO_INSTALLMENTS.has(key), dealerRef: d._id, dealer: dealerSnapshot(d) });
   }
   await Car.insertMany(cars);
   return cars.length;

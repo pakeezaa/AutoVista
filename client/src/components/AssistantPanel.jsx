@@ -4,10 +4,10 @@ import AvatarFace from './AvatarFace.jsx';
 import { isUrdu } from '../lib/format.js';
 
 const CHIPS = {
-  auto: ['Is gari ki final demand kya hai?', 'Engine kaisa hai?', 'Any dent or scratch?', 'اندر سے دکھائیں', 'Token tax paid hai?', 'Book a video inspection'],
-  en: ["What's the final price?", 'How is the engine?', 'Any dent or scratch?', 'Show me the interior', 'Is token tax paid?', 'Book a video inspection'],
-  roman: ['Is gari ki final demand kya hai?', 'Engine kaisa hai?', 'Paint ya dent to nahi?', 'Andar se dikhao', 'Biometric on the spot hogi?', 'Video inspection book karo'],
-  ur: ['اس گاڑی کی قیمت کیا ہے؟', 'انجن کیسا ہے؟', 'کوئی ڈینٹ یا خراش؟', 'اندر سے دکھائیں', 'ٹوکن ٹیکس ادا ہے؟', 'ویڈیو انسپکشن بک کریں'],
+  auto: ['Is gari ki final demand kya hai?', 'Engine kaisa hai?', 'Any dent or scratch?', 'اندر سے دکھائیں', 'Token tax paid hai?', 'Monthly qist kitni banegi?'],
+  en: ["What's the final price?", 'How is the engine?', 'Any dent or scratch?', 'Show me the interior', 'Is token tax paid?', 'What is my monthly installment?'],
+  roman: ['Is gari ki final demand kya hai?', 'Engine kaisa hai?', 'Paint ya dent to nahi?', 'Andar se dikhao', 'Biometric on the spot hogi?', 'Monthly qist kitni banegi?'],
+  ur: ['اس گاڑی کی قیمت کیا ہے؟', 'انجن کیسا ہے؟', 'کوئی ڈینٹ یا خراش؟', 'اندر سے دکھائیں', 'ٹوکن ٹیکس ادا ہے؟', 'ماہانہ قسط کتنی بنے گی؟'],
 };
 
 const mostlyUrdu = (t = '') => (t.match(/[\u0600-\u06FF]/g) || []).length > t.length * 0.3;
@@ -90,7 +90,7 @@ export default function AssistantPanel({ a }) {
       )}
 
       <div className="chips">
-        {CHIPS[a.lang].slice(0, 4).map((c) => (
+        {CHIPS[a.lang].filter((_, i) => i < 3 || i === 5).map((c) => (
           <button key={c} className={`chip ${isUrdu(c) ? 'urdu' : ''}`} onClick={() => a.send(c)} disabled={a.busy}>
             {c}
           </button>

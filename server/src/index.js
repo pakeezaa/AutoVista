@@ -17,6 +17,7 @@ import { seedCars } from './seed/seed.js';
 import carsRouter from './routes/cars.js';
 import authRouter from './routes/auth.js';
 import dealersRouter from './routes/dealers.js';
+import savedRouter from './routes/saved.js';
 import aiRouter from './routes/ai.js';
 import miscRouter, { UPLOAD_DIR } from './routes/misc.js';
 import { aiStatus } from './ai/index.js';
@@ -35,6 +36,7 @@ app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d', immutable: true }
 app.use('/api/ai', rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: true, legacyHeaders: false }), aiRouter);
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60_000, limit: 60, standardHeaders: true, legacyHeaders: false }), authRouter);
 app.use('/api/dealers', dealersRouter);
+app.use('/api/saved', savedRouter);
 app.use('/api/cars', carsRouter);
 app.use('/api', miscRouter);
 

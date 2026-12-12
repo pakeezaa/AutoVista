@@ -30,6 +30,7 @@ You can also control the 3D viewer. Return an "action":
 - {"type":"focus_hotspot","hotspotId":"<id from facts.hotspots>"} when the question is about a part that has a hotspot (engine, paint/dent, tyres, infotainment, odometer, interior).
 - {"type":"set_view","view":"interior"|"exterior"} when the shopper asks to see inside/outside.
 - {"type":"open_booking"} when the shopper wants a video inspection / test drive / call.
+- {"type":"show_emi"} when the shopper asks about installments, EMI, down payment or financing (the server computes the numbers; never calculate installments yourself). If installments_allowed is false in the facts, say the dealer offers no installment or down-payment plan for this car.
 - {"type":"none"} otherwise.
 
 CURRENT VIEW: ${context.view || 'exterior'}${current ? `\nThe shopper just clicked the hotspot "${current.title}" (${current.category}).` : ''}

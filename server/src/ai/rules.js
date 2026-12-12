@@ -6,10 +6,12 @@
  */
 import { detectLanguage } from './lang.js';
 import { carTitle, pkr, km } from './facts.js';
+import { calcEmi, parseEmiRequest } from './emi.js';
 
 const INTENTS = [
   ['greeting', /^\s*(hi|hello|hey|salam|assalam|aoa|السلام|ہیلو)/i],
   ['thanks', /(thank|shukriya|شکریہ|jazak)/i],
+  ['emi', /(emi|install?ment|instalment|kist|qist|kisht|aqsat|monthly|down ?payment|advance|financ|leas(e|ing)|bank loan|car loan|loan|قسط|اقساط|ماہانہ|لیز|فنانس|ایڈوانس)/i],
   ['booking', /(book|video call|inspection call|test drive|appointment|visit|dekhna|dekhni|milna|call me|بک|ملاقات|ویڈیو|وزٹ)/i],
   ['negotiation', /(discount|negotiab|last price|best price|bargain|kam ho|kam karo|رعایت|کم ہو|کم کر)/i],
   ['fuel', /(average|kmpl|petrol|diesel|fuel|ایوریج|پیٹرول|mileage per)/i],
@@ -70,6 +72,7 @@ export function classifyAll(text) {
   };
   const sorted = [...new Set(list)].sort((a, b) => pos(a) - pos(b));
   // price questions that also mention "negotiation" words only need the negotiation answer
+  if (sorted.includes('emi')) return sorted.filter((x) => x !== 'price' && x !== 'negotiation' && x !== 'booking');
   if (sorted.includes('negotiation')) return sorted.filter((x) => x !== 'price');
   return sorted.length ? sorted : ['unknown'];
 }
@@ -110,6 +113,26 @@ export function rulesAnswer({ car, message, langPref = 'auto', context = {} }) {
         `اس ${short} کی فائنل ڈیمانڈ ${pkr(c.price, 'ur')} ہے۔ ${c.negotiable ? 'ڈیلر مناسب آفر پر بات کے لیے تیار ہے۔' : 'قیمت فکسڈ ہے۔'}`,
       );
       break;
+    case 'emi': {
+      // The admin decides per car whether the dealer offers installments / down-payment financing.
+      if (c.installmentsAllowed === false) {
+        reply = L(
+          `The dealer does not offer installments or a down-payment plan for this ${short}, so the price of ${pkr(c.price, 'en')} is a full payment. I can book a video call if you want to discuss payment with the dealer.`,
+          `Dealer is ${short} par qist ya down payment plan nahi deta, is liye ${pkr(c.price, 'roman')} poori adaigi hogi. Agar dealer se payment par baat karni ho to main video call book kar sakti hun.`,
+          `ڈیلر اس ${short} پر قسطوں یا ڈاؤن پیمنٹ پلان کی سہولت نہیں دیتا، اس لیے ${pkr(c.price, 'ur')} کی مکمل ادائیگی کرنا ہوگی۔ اگر آپ ادائیگی پر ڈیلر سے بات کرنا چاہیں تو میں ویڈیو کال بک کر سکتی ہوں۔`,
+        );
+        break;
+      }
+      const e = calcEmi({ price: c.price, ...parseEmiRequest(message, c.price) });
+      const f = (n) => Number(n).toLocaleString('en-US');
+      reply = L(
+        `For the ${short}, with ${e.downPct}% down (PKR ${f(e.down)}) over ${e.years} years at ${e.rate}% markup, the installment is about PKR ${f(e.monthly)} per month. Total payable is PKR ${f(e.total)}. This is an estimate, the bank's real rate may differ. I opened the calculator so you can change it.`,
+        `${short} par ${e.downPct}% down payment (PKR ${f(e.down)}), ${e.years} saal aur ${e.rate}% markup ke saath qist taqreeban PKR ${f(e.monthly)} mahana banti hai. Kul adaigi PKR ${f(e.total)} hogi. Ye andaza hai, bank ka asal rate mukhtalif ho sakta hai. Maine calculator khol diya hai, aap khud badal saktay hain.`,
+        `${short} پر ${e.downPct}% ڈاؤن پیمنٹ (PKR ${f(e.down)})، ${e.years} سال اور ${e.rate}% مارک اپ کے ساتھ ماہانہ قسط تقریباً PKR ${f(e.monthly)} بنتی ہے۔ کل ادائیگی PKR ${f(e.total)} ہوگی۔ یہ اندازہ ہے، بینک کا اصل ریٹ مختلف ہو سکتا ہے۔ میں نے کیلکولیٹر کھول دیا ہے، آپ خود تبدیل کر سکتے ہیں۔`,
+      );
+      action = { type: 'show_emi', downPct: e.downPct, years: e.years, rate: e.rate };
+      break;
+    }
     case 'negotiation':
       reply = c.negotiable
         ? L(

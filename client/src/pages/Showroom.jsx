@@ -6,6 +6,8 @@ import { carFull, fmtPrice } from '../lib/format.js';
 import { useAssistant } from '../hooks/useAssistant.js';
 import AssistantPanel from '../components/AssistantPanel.jsx';
 import BookingModal from '../components/BookingModal.jsx';
+import EmiCalculator from '../components/EmiCalculator.jsx';
+import SaveButton from '../components/SaveButton.jsx';
 import { HotspotDetail, SpecsTabs, DealerCard } from '../components/Showcase.jsx';
 
 const ExteriorViewer = lazy(() => import('../components/ExteriorViewer.jsx'));
@@ -40,6 +42,7 @@ export default function Showroom() {
   const [auto, setAuto] = useState(true);
   const [lowData, setLowData] = useState(lsGet('av_low', '0') === '1');
   const [booking, setBooking] = useState(false);
+  const [emiPreset, setEmiPreset] = useState(null); // set by the AI avatar ("what's my installment?")
 
   useEffect(() => {
     setCar(null);
@@ -68,6 +71,7 @@ export default function Showroom() {
       if (a.type === 'focus_hotspot') focusHotspot(a.hotspotId);
       else if (a.type === 'set_view') setView(a.view);
       else if (a.type === 'open_booking') setBooking(true);
+      else if (a.type === 'show_emi') setEmiPreset({ downPct: a.downPct, years: a.years, rate: a.rate, n: Date.now() });
     },
     [focusHotspot],
   );
@@ -113,6 +117,7 @@ export default function Showroom() {
           </div>
           <div className="title-price">
             <div className="price big">{fmtPrice(car.price)}</div>
+            <SaveButton carId={car.id} label />
             <button className="btn btn-primary btn-sm" onClick={() => setBooking(true)}><CalendarCheck size={15} /> Book video inspection</button>
           </div>
         </div>
@@ -189,6 +194,7 @@ export default function Showroom() {
           </div>
 
           <HotspotDetail h={active} lang={assistant.lang} onClose={() => setActiveId(null)} onAsk={(h) => assistant.send(`Tell me about: ${h.title}`)} />
+          {car.installmentsAllowed !== false && <EmiCalculator car={car} preset={emiPreset} />}
           <DealerCard car={car} />
           <SpecsTabs car={car} />
         </div>

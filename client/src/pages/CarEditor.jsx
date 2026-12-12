@@ -9,7 +9,7 @@ const ExteriorViewer = lazy(() => import('../components/ExteriorViewer.jsx'));
 const InteriorViewer = lazy(() => import('../components/InteriorViewer.jsx'));
 
 const BLANK = {
-  make: '', model: '', variant: '', year: new Date().getFullYear() - 2, price: 3000000, negotiable: true, mileageKm: 40000, engineCc: 1300,
+  make: '', model: '', variant: '', year: new Date().getFullYear() - 2, price: 3000000, negotiable: true, installmentsAllowed: true, mileageKm: 40000, engineCc: 1300,
   fuel: 'Petrol', transmission: 'Automatic', bodyType: 'sedan', color: 'White', colorHex: '#e9ebee', city: 'Lahore', registrationCity: 'Lahore',
   auctionGrade: '4', fuelAverage: { city: 10, highway: 15 }, owners: 1, tokenTaxPaid: true, biometricAvailable: true, description: '', features: [],
   inspection: {
@@ -188,6 +188,7 @@ export default function CarEditor() {
           </div>
           <div className="check-row">
             <label><input type="checkbox" checked={!!car.negotiable} onChange={setChk('negotiable')} /> Price negotiable</label>
+            <label title="Untick if the dealer only accepts full payment. The installment calculator is hidden on the car page."><input type="checkbox" checked={car.installmentsAllowed !== false} onChange={setChk('installmentsAllowed')} /> Down payment / installments allowed</label>
             <label><input type="checkbox" checked={!!car.tokenTaxPaid} onChange={setChk('tokenTaxPaid')} /> Token tax paid</label>
             <label><input type="checkbox" checked={!!car.biometricAvailable} onChange={setChk('biometricAvailable')} /> Biometric on the spot</label>
           </div>

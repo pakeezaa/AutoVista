@@ -1,7 +1,9 @@
 import { Link, NavLink } from 'react-router-dom';
-import { MapPin, Gauge, Fuel, Settings2, Box, ShieldCheck } from 'lucide-react';
+import { MapPin, Gauge, Fuel, Settings2, Box, ShieldCheck, Heart } from 'lucide-react';
 import { fmtNum, fmtPrice, carFull } from '../lib/format.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useSaved } from '../context/SavedContext.jsx';
+import SaveButton from './SaveButton.jsx';
 
 /** Lightweight SVG car illustration for cards (keeps the inventory page tiny – no images to download). */
 export function CarSilhouette({ type = 'sedan', color = '#c0c4cc' }) {
@@ -41,6 +43,7 @@ export function CarCard({ car }) {
       <div className="car-card-media" style={{ '--tint': car.colorHex }}>
         <CarSilhouette type={car.bodyType} color={car.colorHex} />
         <span className="badge"><Box size={12} /> 360° + AI</span>
+        <SaveButton carId={car.id} className="on-card" />
         {car.status && car.status !== 'available' && <span className="badge status">{car.status}</span>}
       </div>
       <div className="car-card-body">
@@ -66,6 +69,7 @@ export function CarCard({ car }) {
 
 export function Navbar() {
   const { user, isAdmin, logout } = useAuth();
+  const { drops } = useSaved();
   return (
     <header className="nav">
       <div className="container nav-in">
@@ -78,6 +82,11 @@ export function Navbar() {
         <nav className="nav-links" aria-label="Main">
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/inventory">Showroom</NavLink>
+          {user && !isAdmin && (
+            <NavLink to="/saved" className="nav-saved">
+              <Heart size={15} /> Saved{drops > 0 && <span className="nav-dot" title="Price dropped on a saved car">{drops}</span>}
+            </NavLink>
+          )}
           {isAdmin && <NavLink to="/admin">Admin</NavLink>}
         </nav>
         <div className="nav-auth">

@@ -72,6 +72,7 @@ function sanitizeAction(action, car) {
   }
   if (action.type === 'set_view' && ['interior', 'exterior'].includes(action.view)) return { type: 'set_view', view: action.view };
   if (action.type === 'open_booking') return { type: 'open_booking' };
+  if (action.type === 'show_emi') return car.installmentsAllowed === false ? { type: 'none' } : { type: 'show_emi', downPct: Number(action.downPct) || 30, years: Number(action.years) || 5, rate: Number(action.rate) || 20 };
   return { type: 'none' };
 }
 
@@ -80,8 +81,9 @@ export async function answer({ car, message, history = [], context = {}, langPre
   const provider = activeProvider();
   const rules = rulesAnswer({ car, message, langPref, context });
 
-  if (!provider) {
-    return { ...rules, provider: 'rules', grounded: true, latencyMs: Date.now() - started };
+  // Installment questions are pure maths: always answered by the deterministic engine (LLMs get arithmetic wrong).
+  if (!provider || /(^|\+)emi($|\+)/.test(rules.intent)) {
+    return { ...rules, provider: provider ? `${provider.name}→rules` : 'rules', grounded: true, latencyMs: Date.now() - started };
   }
 
   try {

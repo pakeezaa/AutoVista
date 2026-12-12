@@ -28,6 +28,7 @@ export function buildFactSheet(car) {
     previous_owners: c.owners,
     token_tax_paid: !!c.tokenTaxPaid,
     biometric_available: !!c.biometricAvailable,
+    installments_allowed: c.installmentsAllowed !== false,
     status: c.status,
     description: c.description,
     features: c.features,

@@ -45,6 +45,7 @@ const carSchema = new Schema(
     fuelAverage: { city: Number, highway: Number }, // km per litre
     owners: { type: Number, default: 1 },
     tokenTaxPaid: { type: Boolean, default: true },
+    installmentsAllowed: { type: Boolean, default: true }, // admin: does the dealer allow down-payment / installment financing for this car?
     biometricAvailable: { type: Boolean, default: true },
     description: String,
     features: [String],
