@@ -1,0 +1,17 @@
+{
+  "name": "autovista-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutoVista-AI – 360° virtual car showroom with a bilingual (Urdu/English) AI avatar sales assistant. React + Node.js + MongoDB.",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm run build && npm start --prefix server",
+    "seed": "npm run seed --prefix server",
+    "eval": "npm run eval --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
